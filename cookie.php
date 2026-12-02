@@ -1,8 +1,6 @@
 <?php
-// Latihan 3: preferensi tema, nama pengunjung, dan persetujuan disimpan di cookie.
 require_once 'session.php';
 
-// Pasangan [warna latar, warna teks] untuk setiap tema.
 const PALET_TEMA = [
     'terang' => ['#fff', '#000'],
     'gelap'  => ['#222', '#fff'],

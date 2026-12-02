@@ -1,6 +1,4 @@
 <?php
-
-// Memproses form login: cek kredensial, buat session baru, dan catat jumlah login di cookie.
 require_once 'session.php';
 require_once 'user.php';
 
@@ -37,7 +35,6 @@ $_SESSION['role'] = $akun['role'];
 $_SESSION['last_activity'] = time();
 $_SESSION['user_agent_hash'] = hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
 
-// Tambah hitungan login berhasil pada browser ini (disimpan 30 hari).
 setcookie('login_count', (string) (ambilJumlahLogin() + 1), [
     'expires'  => time() + 30 * 24 * 60 * 60,
     'path'     => '/',

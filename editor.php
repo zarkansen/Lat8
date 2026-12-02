@@ -14,7 +14,6 @@ $totalLogin = ambilJumlahLogin();
     <title>Halaman Editor</title>
 </head>
 <body>
-    <!-- Latihan RBAC: hanya role editor yang boleh membuka halaman ini. -->
     <h1>Halaman Editor</h1>
     <p>Selamat datang, <?= $namaTampil ?>.</p>
     <p>Anda sudah login sebanyak <?= $totalLogin ?> kali pada browser ini.</p>

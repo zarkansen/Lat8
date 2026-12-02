@@ -1,6 +1,5 @@
 <?php
 
-// Tugas mandiri: model untuk data pengguna.
 require_once 'database.php';
 
 class ModelPengguna extends KoneksiDb
@@ -101,7 +100,6 @@ class ModelPengguna extends KoneksiDb
             return $akun;
         }
 
-        // Cadangan: akun lama yang passwordnya masih teks biasa.
         $infoHash = password_get_info($akun['password']);
         $bukanHash = ($infoHash['algo'] === null || $infoHash['algo'] === 0);
 
@@ -109,7 +107,6 @@ class ModelPengguna extends KoneksiDb
             return null;
         }
 
-        // Cocok: ubah password lama menjadi hash.
         $hashBaru = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->koneksi->prepare("UPDATE users SET password = ? WHERE id = ?");
         $stmt->bind_param("si", $hashBaru, $akun['id']);

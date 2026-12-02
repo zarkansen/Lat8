@@ -1,6 +1,4 @@
 <?php
-
-// Dasar koneksi MySQL yang diwarisi oleh kelas model.
 class KoneksiDb
 {
     protected $koneksi;

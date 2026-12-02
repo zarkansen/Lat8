@@ -1,6 +1,5 @@
 <?php
 
-// Manajemen pengguna (khusus admin): tambah, ubah, dan hapus.
 require_once 'auth.php';
 require_once 'user.php';
 
@@ -10,7 +9,6 @@ const DAFTAR_ROLE = ['admin', 'editor', 'viewer'];
 
 $model = new ModelPengguna();
 
-// Ambil nilai POST bertipe string; selain itu dianggap kosong.
 function postTeks(string $kunci): string
 {
     return (isset($_POST[$kunci]) && is_string($_POST[$kunci])) ? $_POST[$kunci] : '';
@@ -21,7 +19,6 @@ function sedangLogin(int $id): bool
     return $id === (int) $_SESSION['user_id'];
 }
 
-// Mengembalikan pesan error; bila sukses langsung redirect.
 function tanganiHapus(ModelPengguna $model, int $id): string
 {
     if (sedangLogin($id)) {
@@ -44,7 +41,6 @@ function tanganiHapus(ModelPengguna $model, int $id): string
     exit();
 }
 
-// Mengembalikan pesan error; bila sukses langsung redirect.
 function tanganiSimpan(ModelPengguna $model, string $aksi, $id): string
 {
     $nama = trim(postTeks('nama'));
@@ -89,7 +85,6 @@ function tanganiSimpan(ModelPengguna $model, string $aksi, $id): string
             $_SESSION['flash'] = 'Pengguna berhasil diperbarui.';
             $tujuan = 'users.php';
 
-            // Jika admin mengubah akunnya sendiri, perbarui data session.
             if (sedangLogin($id)) {
                 $_SESSION['user'] = $nama;
                 $_SESSION['role'] = $role;

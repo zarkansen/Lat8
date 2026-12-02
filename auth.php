@@ -1,11 +1,10 @@
 <?php
 
-// Penjaga akses halaman: status login, batas idle, kecocokan browser, dan role.
 require_once 'session.php';
 
 class PenjagaAkses
 {
-    private const BATAS_IDLE = 120; // detik
+    private const BATAS_IDLE = 120;
 
     public function pastikanLogin()
     {

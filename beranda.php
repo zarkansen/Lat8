@@ -14,7 +14,6 @@ $totalLogin = ambilJumlahLogin();
     <title>Beranda</title>
 </head>
 <body>
-    <!-- Latihan RBAC: beranda terbuka untuk semua role yang sudah login. -->
     <h1>Beranda</h1>
     <p>Selamat datang, <?= $namaTampil ?>.</p>
     <p>Anda sudah login sebanyak <?= $totalLogin ?> kali pada browser ini.</p>

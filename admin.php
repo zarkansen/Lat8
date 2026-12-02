@@ -16,7 +16,6 @@ $totalLogin = ambilJumlahLogin();
 </head>
 
 <body>
-    <!-- Latihan RBAC: cuma role admin yang bisa membuka halaman ini. -->
     <h1>Halaman Admin</h1>
     <p>Selamat datang, <?= $namaTampil ?>.</p>
     <p>Anda sudah login sebanyak <?= $totalLogin ?> kali pada browser ini.</p>

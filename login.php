@@ -1,5 +1,4 @@
 <?php
-// Latihan 2 dan 5: halaman login beserta pesan flash sekali tampil.
 require_once 'session.php';
 
 $pesanFlash = $_SESSION['flash'] ?? '';
@@ -16,7 +15,6 @@ $sesiHabis = isset($_GET['expired']);
 </head>
 
 <body>
-    <!-- Pesan flash dihapus dari session begitu dibaca, jadi hanya tampil sekali. -->
     <form action="login_proses.php" method="POST">
         <h2>Login</h2>
         <?php if ($sesiHabis): ?>

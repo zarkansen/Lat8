@@ -1,6 +1,4 @@
 <?php
-
-// Pengarah berdasarkan role: tiap role dikirim ke halamannya masing-masing.
 require_once 'auth.php';
 
 (new PenjagaAkses())->pastikanLogin();

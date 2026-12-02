@@ -1,5 +1,4 @@
 <?php
-// Latihan 2: penghitung kunjungan, keranjang belanja, dan total harga lewat session.
 require_once 'session.php';
 
 $katalog = [
@@ -44,7 +43,6 @@ if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
 $metodePost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
 if ($metodePost && isset($_POST['reset_count'])) {
-    // Reset counter langsung ditampilkan tanpa redirect.
     $_SESSION['visit_count'] = 0;
 } elseif ($metodePost) {
     prosesKeranjang($katalog);
@@ -54,7 +52,6 @@ if ($metodePost && isset($_POST['reset_count'])) {
     $_SESSION['visit_count'] = ($_SESSION['visit_count'] ?? 0) + 1;
 }
 
-// Siapkan baris tabel dan total belanja.
 $barisKeranjang = [];
 $totalBelanja = 0;
 
